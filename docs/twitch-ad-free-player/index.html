@@ -43,7 +43,7 @@
 <main id="content">
   <!-- Hero -->
   <section class="hero shell" aria-labelledby="hero-title">
-    <p class="pill" data-reveal><span class="dot" aria-hidden="true"></span><b>Version 1.2.0</b> · On the Chrome Web Store · Free</p>
+    <p class="pill" data-reveal><span class="dot" aria-hidden="true"></span><span class="pill-text"><b>Version 1.2.0</b><span class="sep" aria-hidden="true">·</span>On the Chrome Web Store<span class="pill-extra"><span class="sep" aria-hidden="true">·</span>Free</span></span></p>
     <h1 id="hero-title" class="split">Your stream, minus the <span class="grad">ad breaks.</span></h1>
     <p class="lede" data-reveal style="--d:3">An independent browser extension that swaps Twitch’s video player for its own and works to keep ads off your screen, using ad-free playlist routes, backup streams and ad cutting. Chat and the rest of the page stay Twitch’s own.</p>
     <div class="actions" data-reveal style="--d:4">
@@ -145,6 +145,11 @@
             <path class="cut" d="M368 236 L482 272 M482 236 L368 272"/>
             <g class="node always"><rect x="160" y="330" width="200" height="64" rx="16"/><text x="260" y="358" text-anchor="middle">Your player</text><text class="sub" x="260" y="377" text-anchor="middle">hls.js, controls in a shadow root</text></g>
           </svg>
+          <div class="flow-pick" role="group" aria-label="Show one layer in the diagram">
+            <button type="button" data-step="1" aria-pressed="true"><span>1</span> Proxy</button>
+            <button type="button" data-step="2" aria-pressed="false"><span>2</span> Backup</button>
+            <button type="button" data-step="3" aria-pressed="false"><span>3</span> Ad cut</button>
+          </div>
           <figcaption class="flow-legend" aria-live="polite"><span><b>Layer 1:</b> only the small playlist files take the proxy route. Video still comes straight from Twitch.</span></figcaption>
         </figure>
       </div>

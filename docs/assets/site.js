@@ -312,15 +312,47 @@ void main(){
     const flow = $('.flow');
     const steps = $$('.step');
     const legend = $('.flow-legend');
+    const picks = $$('.flow-pick button');
     if (!flow || !steps.length) return;
+    // On phones the diagram sits above the steps instead of beside them,
+    // so the layer is picked with buttons (or cycles while in view), not by scrolling.
+    const narrow = window.matchMedia('(max-width: 880px)');
     const activate = (step) => {
       steps.forEach((s) => s.classList.toggle('is-active', s === step));
+      picks.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.step === step.dataset.step)));
       flow.dataset.step = step.dataset.step;
       if (legend && step.dataset.legend) legend.innerHTML = step.dataset.legend;
     };
+    const stepFor = (n) => steps.find((s) => s.dataset.step === String(n)) || steps[0];
     activate(steps[0]);
+
+    let timer = 0;
+    let picked = false;
+    let inView = false;
+    const stopCycle = () => { clearInterval(timer); timer = 0; };
+    const startCycle = () => {
+      if (timer || picked || !inView || !narrow.matches || reduceMotion.matches || document.hidden) return;
+      timer = setInterval(() => {
+        const next = (Number(flow.dataset.step) % steps.length) + 1;
+        activate(stepFor(next));
+      }, 3200);
+    };
+    picks.forEach((b) => b.addEventListener('click', () => {
+      picked = true;
+      stopCycle();
+      activate(stepFor(b.dataset.step));
+    }));
+    document.addEventListener('visibilitychange', () => { if (document.hidden) stopCycle(); else startCycle(); });
+    narrow.addEventListener?.('change', () => { stopCycle(); startCycle(); });
+    reduceMotion.addEventListener?.('change', () => { stopCycle(); startCycle(); });
+
     if (!('IntersectionObserver' in window)) return;
+    new IntersectionObserver((entries) => {
+      inView = entries[0].isIntersecting;
+      if (inView) startCycle(); else stopCycle();
+    }, { threshold: 0.5 }).observe(flow);
     const io = new IntersectionObserver((entries) => {
+      if (narrow.matches) return;
       entries.forEach((en) => { if (en.isIntersecting) activate(en.target); });
     }, { rootMargin: '-40% 0px -45% 0px' });
     steps.forEach((s) => io.observe(s));
