@@ -1,11 +1,58 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Twitch Ad-Free Player privacy policy | Shweb Dev</title><link rel="stylesheet" href="../../assets/site.css"></head>
-<body><a class="skip" href="#content">Skip to content</a>
-<header><div class="shell"><a class="brand" href="../../"><span class="mark" aria-hidden="true">◆</span>Shweb Dev</a><nav aria-label="Site navigation"><a href="../../twitch-ad-free-player/">Twitch player support</a><a href="../../twitch-ad-free-player/privacy/">Privacy policy</a></nav></div></header>
-<main class="shell" id="content"><p class="eyebrow">Privacy policy</p><h1>Twitch Ad-Free Player</h1><p>Applies to version 1.2.0 and its current release settings.</p><p class="lede">Twitch Ad-Free Player is an independent browser extension. It does not collect analytics or sell personal information. The developer does not operate the Twitch proxy service or Stripe checkout.</p>
-<section><h2>Direct playback</h2><p>On supported Twitch live channels, the extension uses the channel name and playback information to request that live video from Twitch. This is part of normal playback. Preferences such as volume, quality, and selected settings stay in browser storage.</p></section>
-<section><h2>Optional Twitch sign-in</h2><p>If you enable this choice, the player can read your existing Twitch login token and Twitch playback identifiers and sends them over HTTPS to Twitch for playback. This helps preserve eligible Turbo or subscriber playback benefits. It does not ask for your password or store your login token in the extension’s storage. If you leave this off, the player uses anonymous playback requests.</p></section>
-<section><h2>Optional third-party playlist proxies</h2><p>If enabled, Twitch playlist connections can use a configured proxy, including the public service operated by the TTV LOL PRO project. The proxy provider can see your IP address and the destination playlist server. Playlist traffic remains encrypted between the browser and Twitch. Twitch sign-in requests are not routed through this extension’s playlist proxies. In Chrome, while the option is enabled, proxy routing applies to HTTPS connections to the matching Twitch playlist hosts in the regular browser profile. Connections to other hosts, including Twitch’s sign-in service and video segment hosts, are not routed through the extension’s proxies. Use a direct connection if you prefer not to share connection information with a proxy operator.</p></section>
-<section><h2>Chrome Web Store Limited Use</h2><p>Twitch Ad-Free Player handles user data as described here and complies with the Chrome Web Store User Data Policy, including its Limited Use requirements. We use this data only to provide the live playback features described above, do not sell it or use it for advertising or lending, and share it only as needed to provide those features as disclosed here or as otherwise allowed by the policy.</p></section>
-<section><h2>Optional support payments</h2><p>Clicking Support development opens Stripe in a separate tab. Stripe handles payments. The extension doesn’t send your Twitch identity to Stripe and doesn’t receive or store your payment details.</p></section>
-<section><h2>Manage your choices and local data</h2><p>The player is not available in private-browsing windows. You can disable either option in Settings. The popup also lets you turn playlist proxies off. On Firefox, you can revoke the optional account permissions in the browser’s Add-ons Manager. Uninstalling the extension removes its extension-local settings; if needed, clear Twitch site data in your browser to remove this player’s locally saved playback preferences. </p></section><section><h2>Questions or privacy requests</h2><p>Use the developer contact shown on the store listing for private questions. You can also <a href="https://github.com/Shweb-Dev/extension-support/issues/new?template=twitch-support.md">open a public support issue</a> if your report contains no private information. Never post Twitch sign-in data, payment details, or unredacted logs in a public issue.</p></section></main><footer><div class="shell">Shweb Dev · Independent browser extensions</div></footer></body></html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Twitch Ad-Free Player privacy policy | Shweb Dev</title>
+<meta name="description" content="How Twitch Ad-Free Player handles playback data, the optional Twitch sign-in and playlist proxies, and support payments.">
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="../../assets/img/icon32.png" sizes="32x32">
+<link rel="stylesheet" href="../../assets/site.css">
+<script>document.documentElement.classList.add('js')</script>
+<script src="../../assets/site.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+<div class="backdrop" aria-hidden="true"><canvas id="shader"></canvas></div>
+<header class="site-header">
+  <div class="shell bar">
+    <a class="brand" href="../"><img src="../../assets/img/icon128.png" alt="" width="30" height="30">Twitch Ad-Free Player <small>v1.2.0</small></a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav"><i aria-hidden="true"></i>Menu</button>
+    <nav class="site-nav" id="site-nav" aria-label="Site navigation">
+      <a href="../../">All extensions</a>
+      <a href="../">Release page</a>
+      <a href="../#faq">FAQ</a>
+      <a href="./" aria-current="page">Privacy policy</a>
+      <a class="btn btn-primary btn-sm" href="../#download">Get it</a>
+    </nav>
+  </div>
+  <div class="progress" aria-hidden="true"></div>
+</header>
+<main class="narrow prose" id="content"><div class="page-hero"><p class="eyebrow">Privacy policy</p><h1>Twitch Ad-Free Player</h1><p class="applies">Applies to version 1.2.0 and its current release settings.</p><p class="lede">Twitch Ad-Free Player is an independent browser extension. It does not collect analytics or sell personal information. The developer does not operate the Twitch proxy service or Stripe checkout.</p></div>
+<nav class="toc" aria-label="On this page"><a href="#direct-playback">Direct playback</a><a href="#optional-twitch-sign-in">Optional Twitch sign-in</a><a href="#optional-third-party-playlist-proxies">Optional third-party playlist proxies</a><a href="#chrome-web-store-limited-use">Chrome Web Store Limited Use</a><a href="#optional-support-payments">Optional support payments</a><a href="#manage-your-choices-and-local-data">Manage your choices and local data</a><a href="#questions-or-privacy-requests">Questions or privacy requests</a></nav>
+<section id="direct-playback" data-reveal><h2>Direct playback</h2><p>On supported Twitch live channels, the extension uses the channel name and playback information to request that live video from Twitch. This is part of normal playback. Preferences such as volume, quality, and selected settings stay in browser storage.</p></section>
+<section id="optional-twitch-sign-in" data-reveal><h2>Optional Twitch sign-in</h2><p>If you enable this choice, the player can read your existing Twitch login token and Twitch playback identifiers and sends them over HTTPS to Twitch for playback. This helps preserve eligible Turbo or subscriber playback benefits. It does not ask for your password or store your login token in the extension’s storage. If you leave this off, the player uses anonymous playback requests.</p></section>
+<section id="optional-third-party-playlist-proxies" data-reveal><h2>Optional third-party playlist proxies</h2><p>If enabled, Twitch playlist connections can use a configured proxy, including the public service operated by the TTV LOL PRO project. The proxy provider can see your IP address and the destination playlist server. Playlist traffic remains encrypted between the browser and Twitch. Twitch sign-in requests are not routed through this extension’s playlist proxies. In Chrome, while the option is enabled, proxy routing applies to HTTPS connections to the matching Twitch playlist hosts in the regular browser profile. Connections to other hosts, including Twitch’s sign-in service and video segment hosts, are not routed through the extension’s proxies. Use a direct connection if you prefer not to share connection information with a proxy operator.</p></section>
+<section id="chrome-web-store-limited-use" data-reveal><h2>Chrome Web Store Limited Use</h2><p>Twitch Ad-Free Player handles user data as described here and complies with the Chrome Web Store User Data Policy, including its Limited Use requirements. We use this data only to provide the live playback features described above, do not sell it or use it for advertising or lending, and share it only as needed to provide those features as disclosed here or as otherwise allowed by the policy.</p></section>
+<section id="optional-support-payments" data-reveal><h2>Optional support payments</h2><p>Clicking Support development opens Stripe in a separate tab. Stripe handles payments. The extension doesn’t send your Twitch identity to Stripe and doesn’t receive or store your payment details.</p></section>
+<section id="manage-your-choices-and-local-data" data-reveal><h2>Manage your choices and local data</h2><p>The player is not available in private-browsing windows. You can disable either option in Settings. The popup also lets you turn playlist proxies off. On Firefox, you can revoke the optional account permissions in the browser’s Add-ons Manager. Uninstalling the extension removes its extension-local settings; if needed, clear Twitch site data in your browser to remove this player’s locally saved playback preferences. </p></section><section id="questions-or-privacy-requests" data-reveal><h2>Questions or privacy requests</h2><p>Use the developer contact shown on the store listing for private questions. You can also <a href="https://github.com/Shweb-Dev/extension-support/issues/new?template=twitch-support.md">open a public support issue</a> if your report contains no private information. Never post Twitch sign-in data, payment details, or unredacted logs in a public issue.</p></section></main>
+<footer class="site-footer">
+  <div class="shell">
+    <div class="cols">
+      <span>Shweb Dev · Independent browser extensions</span>
+      <nav aria-label="Footer">
+        <a href="../">Release page</a>
+        <a href="../#install">Install</a>
+        <a href="../#faq">FAQ</a>
+        <a href="https://github.com/Shweb-Dev/extension-support/issues/new?template=twitch-support.md">Report a problem</a>
+      </nav>
+    </div>
+    <p class="legal">Twitch Ad-Free Player is not affiliated with or endorsed by Twitch. This site uses no analytics and loads nothing from other sites.</p>
+  </div>
+</footer>
+<button class="to-top" type="button" aria-label="Back to top">
+  <svg class="ring" viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="15.9" pathLength="100"/></svg>
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5m0 0-6 6m6-6 6 6"/></svg>
+</button>
+</body>
+</html>

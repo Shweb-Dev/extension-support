@@ -1,5 +1,67 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Extension support | Shweb Dev</title><link rel="stylesheet" href="./assets/site.css"></head>
-<body><a class="skip" href="#content">Skip to content</a>
-<header><div class="shell"><a class="brand" href="./"><span class="mark" aria-hidden="true">◆</span>Shweb Dev</a><nav aria-label="Site navigation"><a href="./twitch-ad-free-player/">Twitch player support</a><a href="./twitch-ad-free-player/privacy/">Privacy policy</a></nav></div></header>
-<main class="shell" id="content"><p class="eyebrow">Extension support</p><h1>Help for Shweb Dev extensions</h1><p class="lede">Find setup help, privacy information, and a place to report issues.</p><section class="grid" aria-label="Available extensions"><article class="tile"><h2>Twitch Ad-Free Player</h2><p>Get help with playback, optional proxy and sign-in settings, and the support button.</p><p><a href="twitch-ad-free-player/">Support and FAQ</a> · <a href="twitch-ad-free-player/privacy/">Privacy policy</a></p></article></section></main><footer><div class="shell">Shweb Dev · Independent browser extensions</div></footer></body></html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Extension support | Shweb Dev</title>
+<meta name="description" content="Releases, setup help, privacy information and a place to report issues for Shweb Dev browser extensions.">
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="./assets/img/icon32.png" sizes="32x32">
+<link rel="stylesheet" href="./assets/site.css">
+<script>document.documentElement.classList.add('js')</script>
+<script src="./assets/site.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+<div class="backdrop" aria-hidden="true"><canvas id="shader"></canvas></div>
+<header class="site-header">
+  <div class="shell bar">
+    <a class="brand" href="./"><span class="mark" aria-hidden="true">◆</span>Shweb Dev</a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav"><i aria-hidden="true"></i>Menu</button>
+    <nav class="site-nav" id="site-nav" aria-label="Site navigation">
+      <a href="./twitch-ad-free-player/">Twitch Ad-Free Player</a>
+      <a href="./twitch-ad-free-player/privacy/">Privacy policy</a>
+      <a class="btn btn-primary btn-sm" href="./twitch-ad-free-player/#download">Get it</a>
+    </nav>
+  </div>
+  <div class="progress" aria-hidden="true"></div>
+</header>
+<main class="shell" id="content">
+  <div class="page-hero">
+    <p class="eyebrow" data-reveal>Extension support</p>
+    <h1 class="split">Help for Shweb Dev <span class="grad">extensions</span></h1>
+    <p class="lede" data-reveal style="--d:2">Find releases, setup help, privacy information, and a place to report issues.</p>
+  </div>
+  <section class="hub-grid" aria-label="Available extensions">
+    <article class="card hub-card" data-reveal data-tilt>
+      <div class="top">
+        <img src="./assets/img/icon128.png" alt="" width="56" height="56">
+        <div>
+          <h2 style="margin:0;font-size:1.5rem">Twitch Ad-Free Player</h2>
+          <p class="pill" style="margin:0.4rem 0 0"><span class="dot" aria-hidden="true"></span>Version 1.2.0</p>
+        </div>
+      </div>
+      <p>Get help with playback, optional proxy and sign-in settings, and the support button.</p>
+      <div class="links">
+        <a class="btn btn-primary btn-sm" href="twitch-ad-free-player/">Release, install and FAQ</a>
+        <a class="btn btn-ghost btn-sm" href="twitch-ad-free-player/privacy/">Privacy policy</a>
+      </div>
+    </article>
+    <div class="card hub-card soon" data-reveal style="--d:1"><p>More extensions will be listed here.</p></div>
+  </section>
+</main>
+<footer class="site-footer">
+  <div class="shell">
+    <div class="cols">
+      <span>Shweb Dev · Independent browser extensions</span>
+      <nav aria-label="Footer">
+        <a href="./twitch-ad-free-player/">Twitch Ad-Free Player</a>
+        <a href="./twitch-ad-free-player/privacy/">Privacy policy</a>
+        <a href="https://github.com/Shweb-Dev/extension-support/issues/new?template=twitch-support.md">Report a problem</a>
+      </nav>
+    </div>
+    <p class="legal">This site uses no analytics and loads nothing from other sites.</p>
+  </div>
+</footer>
+</body>
+</html>
