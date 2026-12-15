@@ -291,6 +291,7 @@ html.js .step.is-active { opacity: 1; border-color: var(--primary); }
 }
 .card .ico svg { width: 1.35rem; height: 1.35rem; }
 .card.wide { grid-column: span 4; }
+.card.half { grid-column: span 3; }
 .card.feature { display: grid; grid-template-columns: 1fr 1.25fr; gap: 1.5rem; align-items: center; }
 .card.feature img { border-radius: 0.8rem; border: 1px solid var(--line); box-shadow: 0 20px 50px -25px var(--glow); }
 .mini-live { display: inline-flex; gap: 0.5rem; margin-top: 1rem; align-items: center; }
@@ -303,13 +304,13 @@ html.js .step.is-active { opacity: 1; border-color: var(--primary); }
 .status-list li::before { content: ""; flex: none; width: 0.5rem; height: 0.5rem; border-radius: 50%; background: var(--c, var(--ok)); box-shadow: 0 0 10px var(--c, var(--ok)); }
 @media (max-width: 980px) {
   .bento { grid-template-columns: repeat(2, 1fr); }
-  .card { grid-column: span 1; }
-  .card.wide, .card.feature { grid-column: span 2; }
+  .card, .card.half, .card.wide { grid-column: span 1; }
+  .card.feature { grid-column: span 2; }
   .card.feature { grid-template-columns: 1fr; }
 }
 @media (max-width: 620px) {
   .bento { grid-template-columns: 1fr; }
-  .card, .card.wide, .card.feature { grid-column: span 1; }
+  .card, .card.half, .card.wide, .card.feature { grid-column: span 1; }
 }
 
 /* Gallery */
@@ -510,9 +511,9 @@ html:not(.js) .faq-search { display: none; }
 .to-top .ring circle { fill: none; stroke: var(--primary-soft); stroke-width: 2.5; stroke-dasharray: 100; stroke-dashoffset: calc(100 - var(--p, 0) * 100); stroke-linecap: round; }
 .toast {
   position: fixed; left: 50%; bottom: 1.5rem; z-index: 60; transform: translate(-50%, 200%); padding: 0.75rem 1.1rem; border-radius: 0.8rem;
-  background: #fff; color: #120a24; font-weight: 700; box-shadow: 0 20px 50px -20px var(--glow); transition: transform 0.45s var(--ease);
+  background: #fff; color: #120a24; font-weight: 700; box-shadow: 0 20px 50px -20px var(--glow); opacity: 0; visibility: hidden; transition: transform 0.45s var(--ease), opacity 0.3s, visibility 0s 0.45s;
 }
-.toast.is-on { transform: translate(-50%, 0); }
+.toast.is-on { transform: translate(-50%, 0); opacity: 1; visibility: visible; transition: transform 0.45s var(--ease), opacity 0.2s; }
 
 /* Scroll reveal (only once JS is running) */
 html.js [data-reveal] { opacity: 0; transform: translateY(28px); filter: blur(6px); transition: opacity 0.9s var(--ease), transform 0.9s var(--ease), filter 0.9s var(--ease), border-color 0.3s; transition-delay: calc(var(--d, 0) * 90ms); }
