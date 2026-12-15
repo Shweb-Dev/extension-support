@@ -555,3 +555,10 @@ html.js .card[data-reveal].is-in { transform: perspective(900px) rotateX(var(--r
   .flow .pulse { stroke-dasharray: none; }
 }
 @media (hover: none) { .cursor-glow { display: none; } }
+
+/* Store availability */
+.dl .meta .live-tag, .dl .meta .review-tag { font-weight: 700; }
+.dl .meta .live-tag { color: #86efac; border-color: rgba(134, 239, 172, 0.35); background: rgba(34, 197, 94, 0.1); }
+.dl .meta .review-tag { color: #fcd34d; border-color: rgba(252, 211, 77, 0.35); background: rgba(245, 158, 11, 0.1); }
+.btn.is-disabled { opacity: 0.6; cursor: default; pointer-events: none; }
+.dl-note { color: var(--dim); font-size: 0.88rem; margin: 0.8rem 0 0; }

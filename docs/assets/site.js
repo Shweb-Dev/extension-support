@@ -472,7 +472,8 @@ void main(){
     if (hero) {
       const label = $('span', hero);
       hero.href = hero.dataset[which] || hero.href;
-      if (label) label.textContent = isFirefox ? 'Download for Firefox' : 'Download for Chrome';
+      const text = hero.dataset[isFirefox ? 'labelFirefox' : 'labelChrome'];
+      if (label && text) label.textContent = text;
     }
     const tab = $(`#tab-${which}`);
     const list = tab?.closest('[role="tablist"]');
