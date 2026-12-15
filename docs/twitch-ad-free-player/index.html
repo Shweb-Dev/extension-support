@@ -1,12 +1,545 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Twitch Ad-Free Player support | Shweb Dev</title><link rel="stylesheet" href="../assets/site.css"></head>
-<body><a class="skip" href="#content">Skip to content</a>
-<header><div class="shell"><a class="brand" href="../"><span class="mark" aria-hidden="true">◆</span>Shweb Dev</a><nav aria-label="Site navigation"><a href="../twitch-ad-free-player/">Twitch player support</a><a href="../twitch-ad-free-player/privacy/">Privacy policy</a></nav></div></header>
-<main class="shell" id="content"><p class="eyebrow">Support and FAQ</p><h1>Twitch Ad-Free Player</h1><p class="lede">An independent player for Twitch live streams. Free to use, with optional support payments. Not affiliated with or endorsed by Twitch.</p>
-<section class="note"><h2>Set up your privacy choices</h2><p>Open the extension popup and select <strong>Settings</strong>. Both options start off. Choose either and click <strong>Save</strong>, or leave both off to use direct playback.</p><ul><li><strong>Use my Twitch sign-in for playback</strong> helps preserve eligible Turbo or subscriber benefits. Sign-in data goes directly to Twitch over HTTPS.</li><li><strong>Use third-party playlist proxies</strong> may reduce ad interruptions. A proxy operator can see your IP address and which Twitch playlist server you connect to. Video and sign-in requests don’t use the extension’s proxy.</li></ul><p><a href="privacy/">Read the privacy policy</a></p></section>
-<h2>Frequently asked questions</h2>
-<details><summary>Why am I still seeing ads or pauses?</summary><p>Twitch can serve ads on all available streams. The player tries a backup stream, and playback may pause if none is available. If you’ve enabled proxies, try switching them off to compare. Use <strong>Switch back to Twitch’s player</strong> if playback still fails.</p></details>
-<details><summary>Why isn’t the proxy active?</summary><p>It’s off by default. If you enabled it and saved, check the status in Settings. On Chrome, another proxy extension can control the browser’s proxy settings. Try the player with its proxy off if you need to keep that extension active.</p></details>
-<details><summary>Where are keyboard shortcuts?</summary><p>Focus the player and press <kbd>?</kbd> for the list. Press <kbd>T</kbd> for theater mode when Twitch’s theater control is available, or <kbd>F</kbd> for fullscreen.</p></details>
-<details><summary>Do I have to pay?</summary><p>No. <strong>Support development</strong> is optional. If available in your build, it opens Stripe for a one-time tip without unlocking or restricting any features.</p></details>
-<h2>Report a problem</h2><p>Include your browser and version, extension version, which optional settings were on, and the steps to reproduce it. GitHub issues are public. Don’t include account names you want to keep private, actual sign-in data, payment details, or unredacted logs.</p><p><a href="https://github.com/Shweb-Dev/extension-support/issues/new?template=twitch-support.md">Open a support issue</a></p></main><footer><div class="shell">Shweb Dev · Independent browser extensions</div></footer></body></html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Twitch Ad-Free Player 1.2.0: release, install and support | Shweb Dev</title>
+<meta name="description" content="Twitch Ad-Free Player is an independent Chrome and Firefox extension that plays Twitch live streams in its own player and works to keep ads off your screen. Version 1.2.0 downloads, install steps, changelog, FAQ and support.">
+<meta name="theme-color" content="#000000">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Twitch Ad-Free Player 1.2.0">
+<meta property="og:description" content="An independent player for Twitch live streams, for Chrome and Firefox. Free, no analytics, privacy choices start off.">
+<meta property="og:image" content="https://shweb-dev.github.io/extension-support/assets/img/player.webp">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../assets/img/icon32.png" sizes="32x32">
+<link rel="apple-touch-icon" href="../assets/img/icon128.png">
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="preload" as="image" href="../assets/img/player.webp">
+<script>document.documentElement.classList.add('js')</script>
+<script src="../assets/site.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+<div class="backdrop" aria-hidden="true"><canvas id="shader"></canvas></div>
+
+<header class="site-header">
+  <div class="shell bar">
+    <a class="brand" href="../"><img src="../assets/img/icon128.png" alt="" width="30" height="30">Twitch Ad-Free Player <small>v1.2.0</small></a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav"><i aria-hidden="true"></i>Menu</button>
+    <nav class="site-nav" id="site-nav" aria-label="Page sections">
+      <a href="#how">How it works</a>
+      <a href="#features">Features</a>
+      <a href="#screenshots">Screenshots</a>
+      <a href="#install">Install</a>
+      <a href="#changelog">Changelog</a>
+      <a href="#faq">FAQ</a>
+      <a href="privacy/">Privacy</a>
+      <a class="btn btn-primary btn-sm" href="#download">Download</a>
+    </nav>
+  </div>
+  <div class="progress" aria-hidden="true"></div>
+</header>
+
+<main id="content">
+  <!-- Hero -->
+  <section class="hero shell" aria-labelledby="hero-title">
+    <p class="pill" data-reveal><span class="dot" aria-hidden="true"></span><b>Version 1.2.0</b> · Chrome and Firefox · Free</p>
+    <h1 id="hero-title" class="split">Your stream, minus the <span class="grad">ad breaks.</span></h1>
+    <p class="lede" data-reveal style="--d:3">An independent browser extension that swaps Twitch’s video player for its own and works to keep ads off your screen, using ad-free playlist routes, backup streams and ad cutting. Chat and the rest of the page stay Twitch’s own.</p>
+    <div class="actions" data-reveal style="--d:4">
+      <a class="btn btn-primary magnetic" href="#download" data-hero-dl data-chrome="#download" data-firefox="#download">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0 5-5m-5 5-5-5M4 19h16"/></svg>
+        <span>Download for Chrome</span>
+      </a>
+      <a class="btn btn-ghost" href="#how">See how it works</a>
+    </div>
+    <p class="fineprint" data-reveal style="--d:5">Not affiliated with or endorsed by Twitch. Needs Chrome 111 or Firefox 140 or newer.</p>
+
+    <div class="stage" data-reveal="zoom" style="--d:5">
+      <div class="shot">
+        <img src="../assets/img/player.webp" width="1600" height="850" alt="The Twitch Ad-Free Player on a channel page: the channel name and an Ad-free (proxy) label at the top, and play, volume, a red Live label, settings, theater, fullscreen and back-to-Twitch buttons at the bottom, with Twitch chat on the right" fetchpriority="high">
+      </div>
+      <div class="float-chip a" aria-hidden="true"><i></i>Ad-free (proxy)</div>
+      <div class="float-chip b" aria-hidden="true"><i></i>Switched to a backup stream</div>
+      <div class="float-chip c" aria-hidden="true"><i></i>Waiting out an ad</div>
+    </div>
+    <p class="shot-caption">Captured from the built extension on a simulated channel page. The video picture is a placeholder.</p>
+  </section>
+
+  <!-- Marquee -->
+  <div class="marquee" aria-label="Highlights">
+    <div class="marquee-track">
+      <div>
+        <span>Ad-free playlist routes</span><span>Backup streams</span><span>Ad cutting</span><span>Jump back to live</span><span>Source quality</span><span>Theater and fullscreen</span><span>Keyboard shortcuts</span><span>No analytics</span><span>Privacy choices start off</span><span>Chrome and Firefox</span><span>MIT licensed</span>
+      </div>
+      <div aria-hidden="true">
+        <span>Ad-free playlist routes</span><span>Backup streams</span><span>Ad cutting</span><span>Jump back to live</span><span>Source quality</span><span>Theater and fullscreen</span><span>Keyboard shortcuts</span><span>No analytics</span><span>Privacy choices start off</span><span>Chrome and Firefox</span><span>MIT licensed</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Stats -->
+  <section class="section tight shell" aria-label="At a glance">
+    <div class="stats" data-reveal>
+      <div class="stat"><strong data-count="3">3</strong><span>layers between you and an ad</span></div>
+      <div class="stat"><strong data-count="0">0</strong><span>analytics or trackers</span></div>
+      <div class="stat"><strong><span data-count="44">44</span> px</strong><span>hit targets on the player controls</span></div>
+      <div class="stat"><strong data-count="9">9</strong><span>keyboard shortcuts</span></div>
+    </div>
+  </section>
+
+  <!-- How it works -->
+  <section class="section shell" id="how" aria-labelledby="how-title">
+    <div class="section-head">
+      <p class="eyebrow">How it works</p>
+      <h2 id="how-title" data-reveal>Three layers, one quiet stream.</h2>
+      <p class="lede" data-reveal style="--d:1">The player asks Twitch for the stream the way Streamlink does and plays it with hls.js. If an ad slips through one layer, the next one catches it.</p>
+    </div>
+    <div class="layers">
+      <ol class="steps">
+        <li class="step" data-step="1" data-legend="&lt;span&gt;&lt;b&gt;Layer 1:&lt;/b&gt; only the small playlist files take the proxy route. Video still comes straight from Twitch.&lt;/span&gt;">
+          <span class="num">01</span>
+          <h3>Ad-free playlist routes</h3>
+          <p>The stream’s playlist requests can go through public proxies in countries where Twitch doesn’t put ads into streams. This is the method TTV LOL PRO uses, with the same default proxies.</p>
+          <p>Only the small playlist files use the proxy. The video itself comes straight from Twitch, so quality and speed aren’t affected.</p>
+          <span class="tag">Optional, off until you turn it on</span>
+        </li>
+        <li class="step" data-step="2" data-legend="&lt;span&gt;&lt;b&gt;Layer 2:&lt;/b&gt; the player tries embed, then site, then autoplay, and moves back to the main stream once its ad ends.&lt;/span&gt;">
+          <span class="num">02</span>
+          <h3>Backup streams</h3>
+          <p>If an ad still shows up, the player asks Twitch for the same stream as a different kind of player and switches to the first one without the ad.</p>
+          <p>While it’s on a backup, it checks the main stream every few seconds and switches back once that ad is over.</p>
+          <span class="tag">Always on</span>
+        </li>
+        <li class="step" data-step="3" data-legend="&lt;span&gt;&lt;b&gt;Layer 3:&lt;/b&gt; ad segments are taken out of the playlist. The picture holds while the ad runs, then reloads at live.&lt;/span&gt;">
+          <span class="num">03</span>
+          <h3>Ad cutting</h3>
+          <p>If every stream has the ad, the ad parts are taken out of the playlist. The picture pauses on the last frame while Twitch plays the ad, and a message says so.</p>
+          <p>When the ad ends, the stream reloads at live.</p>
+          <span class="tag">Last resort</span>
+        </li>
+      </ol>
+      <div class="flow-wrap">
+        <figure class="flow" data-step="1" style="margin:0">
+          <svg viewBox="0 0 520 410" role="img" aria-labelledby="flow-title">
+            <title id="flow-title">Diagram: Twitch’s servers feed three layers, an ad-free proxy route, backup streams and an ad cutter, which all lead to your player.</title>
+            <path class="wire" d="M260 66 C260 100 95 96 95 130"/>
+            <path class="wire" d="M260 66 V130"/>
+            <path class="wire" d="M260 66 C260 100 425 96 425 130"/>
+            <path class="wire" d="M95 186 C95 270 260 260 260 330"/>
+            <path class="wire" d="M260 186 V330"/>
+            <path class="wire" d="M425 186 V232"/>
+            <path class="wire" d="M425 276 C425 310 260 300 260 330"/>
+            <path class="pulse p1" d="M260 66 C260 100 95 96 95 130"/>
+            <path class="pulse p1" d="M95 186 C95 270 260 260 260 330"/>
+            <path class="pulse p2" d="M260 66 V130"/>
+            <path class="pulse p2" d="M260 186 V330"/>
+            <path class="pulse p3" d="M260 66 C260 100 425 96 425 130"/>
+            <path class="pulse p3" d="M425 186 V232"/>
+            <path class="pulse p3" d="M425 276 C425 310 260 300 260 330"/>
+            <g class="node always"><rect x="175" y="10" width="170" height="56" rx="14"/><text x="260" y="34" text-anchor="middle">Twitch’s servers</text><text class="sub" x="260" y="52" text-anchor="middle">playlists and video</text></g>
+            <g class="node on1"><rect x="15" y="130" width="160" height="56" rx="14"/><text x="95" y="154" text-anchor="middle">Proxy route</text><text class="sub" x="95" y="172" text-anchor="middle">playlist files only</text></g>
+            <g class="node on2"><rect x="180" y="130" width="160" height="56" rx="14"/><text x="260" y="154" text-anchor="middle">Backup stream</text><text class="sub" x="260" y="172" text-anchor="middle">embed · site · autoplay</text></g>
+            <g class="node on3"><rect x="345" y="130" width="160" height="56" rx="14"/><text x="425" y="154" text-anchor="middle">Ad cutter</text><text class="sub" x="425" y="172" text-anchor="middle">drops ad segments</text></g>
+            <g class="node ad"><rect x="360" y="232" width="130" height="44" rx="12"/><text x="425" y="259" text-anchor="middle">Ad segment</text></g>
+            <path class="cut" d="M368 236 L482 272 M482 236 L368 272"/>
+            <g class="node always"><rect x="160" y="330" width="200" height="64" rx="16"/><text x="260" y="358" text-anchor="middle">Your player</text><text class="sub" x="260" y="377" text-anchor="middle">hls.js, controls in a shadow root</text></g>
+          </svg>
+          <figcaption class="flow-legend" aria-live="polite"><span><b>Layer 1:</b> only the small playlist files take the proxy route. Video still comes straight from Twitch.</span></figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- Features -->
+  <section class="section shell" id="features" aria-labelledby="features-title">
+    <div class="section-head center">
+      <p class="eyebrow">Features</p>
+      <h2 id="features-title" data-reveal>Built like a real player.</h2>
+      <p class="lede" data-reveal style="--d:1">It follows Twitch’s dark look and layout, so it feels at home on the page, with controls that Twitch’s styles can’t break.</p>
+    </div>
+    <div class="bento">
+      <article class="card wide feature" data-reveal data-tilt>
+        <div>
+          <div class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="14" rx="3"/><path d="m10 8 5 3-5 3z"/><path d="M8 21h8"/></svg></div>
+          <h3>Its own player, on Twitch’s page</h3>
+          <p>Play and pause, volume, a red Live label, settings, theater, fullscreen and a button back to Twitch’s player. The desktop buttons have 44 × 44 px hit targets, and a big, centered play button shows while paused.</p>
+        </div>
+        <img src="../assets/img/player-controls-v1.1.2.webp" width="1328" height="747" loading="lazy" alt="The player’s larger bottom controls and centered play button over a simulated stream">
+      </article>
+      <article class="card" data-reveal style="--d:1" data-tilt>
+        <div class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 5l7 7-7 7M4 5l7 7-7 7"/></svg></div>
+        <h3>Jump back to live</h3>
+        <p>When you fall behind, Live turns into a catch-up button. Click it, or press <kbd>l</kbd>.</p>
+        <div class="mini-live" aria-hidden="true"><span class="chip behind">Go live (-12s)</span><span class="chip live">LIVE</span></div>
+      </article>
+      <article class="card" data-reveal data-tilt>
+        <div class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/></svg></div>
+        <h3>Quality and speed</h3>
+        <p>Auto or a fixed quality, up to the source. Your last pick is remembered. Speed goes from 0.5x to 2x.</p>
+      </article>
+      <article class="card" data-reveal style="--d:1" data-tilt>
+        <div class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M15 5v14"/></svg></div>
+        <h3>Theater and fullscreen</h3>
+        <p>Theater mode follows Twitch’s own layout when you enter or leave it with the button or <kbd>t</kbd>.</p>
+      </article>
+      <article class="card" data-reveal style="--d:2" data-tilt>
+        <div class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg></div>
+        <h3>Status you can read</h3>
+        <p>The top bar says where the picture is coming from right now.</p>
+        <ul class="status-list">
+          <li>Ad-free (proxy)</li>
+          <li style="--c:#c4b5fd">Ad-free (backup stream)</li>
+          <li style="--c:#fbbf24">Skipping an ad</li>
+        </ul>
+      </article>
+      <article class="card" data-reveal data-tilt>
+        <div class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/></svg></div>
+        <h3>Fits small players</h3>
+        <p>On narrow players, the volume slider moves above the mute button and the extra buttons tuck away so the controls still fit.</p>
+      </article>
+      <article class="card" data-reveal style="--d:1" data-tilt>
+        <div class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/></svg></div>
+        <h3>Back to Twitch in one click</h3>
+        <p>If something breaks, the back-arrow button or the popup puts Twitch’s own player back on that channel until the page reloads.</p>
+      </article>
+      <article class="card wide" data-reveal style="--d:2" data-tilt>
+        <div class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M3 9h18M9 21V9"/></svg></div>
+        <h3>A popup that tells you what’s happening</h3>
+        <p>Click the toolbar icon to see whether the current channel is playing ad-free, on the main stream or a backup, with the proxy on or off. Turn the player or the proxy on and off right there, or open Settings for proxies, player types, starting quality, lower latency and logging.</p>
+      </article>
+      <article class="card" data-reveal data-tilt>
+        <div class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></div>
+        <h3>Private by default</h3>
+        <p>No analytics, nothing sold. Twitch sign-in and playlist proxies are separate choices that start off.</p>
+      </article>
+      <article class="card" data-reveal style="--d:1" data-tilt>
+        <div class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg></div>
+        <h3>Chrome and Firefox</h3>
+        <p>Works in Chrome, Edge, Brave and Opera (Chrome 111 or newer) and in Firefox 140 or newer.</p>
+      </article>
+      <article class="card" data-reveal style="--d:2" data-tilt>
+        <div class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1.1L12 21l7.8-7.5 1-1.1a5.5 5.5 0 0 0 0-7.8z"/></svg></div>
+        <h3>Free, with an optional tip</h3>
+        <p>Every feature is free. Where your build offers it, Support development opens Stripe for a one-time tip that unlocks nothing.</p>
+      </article>
+    </div>
+  </section>
+
+  <!-- Screenshots -->
+  <section class="section shell" id="screenshots" aria-labelledby="shots-title">
+    <div class="section-head center">
+      <p class="eyebrow">Screenshots</p>
+      <h2 id="shots-title" data-reveal>See it before you install it.</h2>
+    </div>
+    <div class="gallery" data-reveal>
+      <div class="tabs" role="tablist" aria-label="Screenshots" data-mode="gallery">
+        <button class="tab" role="tab" type="button" aria-selected="true" aria-controls="viewer" data-src="../assets/img/player.webp" data-w="1600" data-h="850" data-alt="The player on a simulated channel page with the controls showing" data-caption="The player on a channel page. Chat and the rest of the page stay Twitch’s own.">Player</button>
+        <button class="tab" role="tab" type="button" aria-selected="false" aria-controls="viewer" data-src="../assets/img/player-menu.webp" data-w="1400" data-h="789" data-alt="The player’s settings menu open at Quality, with 1080p60 (source) ticked" data-caption="The settings menu: quality, speed, the shortcuts and the switch back to Twitch’s player.">Settings menu</button>
+        <button class="tab" role="tab" type="button" aria-selected="false" aria-controls="viewer" data-src="../assets/img/player-ad-break.webp" data-w="1400" data-h="789" data-alt="The player during an ad break, with a Skipping an ad label and a Waiting out an ad card" data-caption="When every stream has the ad, the picture holds and a card says it comes back when the ad ends.">During an ad</button>
+        <button class="tab" role="tab" type="button" aria-selected="false" aria-controls="viewer" data-src="../assets/img/player-error.webp" data-w="1400" data-h="789" data-alt="A Playback stopped card with Try again and Use Twitch’s player buttons" data-caption="If the stream keeps failing: Try again, or use Twitch’s player.">Playback stopped</button>
+        <button class="tab" role="tab" type="button" aria-selected="false" aria-controls="viewer" data-src="../assets/img/player-small.webp" data-w="736" data-h="414" data-alt="The player at a small size, with fewer buttons and the status label shrunk to an icon" data-caption="On a small player, the extra controls tuck away and the status label shrinks to an icon.">Small player</button>
+        <button class="tab" role="tab" type="button" aria-selected="false" aria-controls="viewer" data-src="../assets/img/popup.webp" data-w="720" data-h="770" data-alt="The extension popup showing the channel playing ad-free on the main stream with the proxy on" data-caption="The popup shows how the current channel is playing and has the quick switches.">Popup</button>
+        <button class="tab" role="tab" type="button" aria-selected="false" aria-controls="viewer" data-src="../assets/img/popup-backup-stream.webp" data-w="720" data-h="810" data-alt="The popup while the player uses a backup stream during an ad" data-caption="The popup while the player uses a backup stream during an ad.">Popup on a backup</button>
+        <button class="tab" role="tab" type="button" aria-selected="false" aria-controls="viewer" data-src="../assets/img/settings.webp" data-w="1400" data-h="2229" data-alt="The settings page with a section list and cards for the player, proxies, ad skipping backup, playback and keyboard shortcuts" data-caption="The settings page: player, proxies, backup streams, playback and keyboard shortcuts.">Settings page</button>
+      </div>
+      <figure class="viewer" id="viewer">
+        <button class="zoom" type="button" aria-label="Open this screenshot larger"><img id="viewer-img" src="../assets/img/player.webp" width="1600" height="850" loading="lazy" alt="The player on a simulated channel page with the controls showing"></button>
+        <figcaption id="viewer-cap">The player on a channel page. Chat and the rest of the page stay Twitch’s own.</figcaption>
+      </figure>
+      <div class="thumbs">
+        <figure><img src="../assets/img/player-menu.webp" width="1400" height="789" loading="lazy" alt="The player’s settings menu open at Quality"><figcaption>Settings menu</figcaption></figure>
+        <figure><img src="../assets/img/player-ad-break.webp" width="1400" height="789" loading="lazy" alt="The player during an ad break"><figcaption>During an ad</figcaption></figure>
+        <figure><img src="../assets/img/player-error.webp" width="1400" height="789" loading="lazy" alt="A Playback stopped card"><figcaption>Playback stopped</figcaption></figure>
+        <figure><img src="../assets/img/popup.webp" width="720" height="770" loading="lazy" alt="The extension popup"><figcaption>Popup</figcaption></figure>
+      </div>
+      <p class="gallery-note">Screenshots come from version 1.1 of the built extension on a simulated channel page with a placeholder picture. The 1.2.0 Settings page adds the two privacy choices described below.</p>
+    </div>
+    <dialog class="lightbox" id="lightbox" aria-label="Screenshot viewer">
+      <img src="data:," alt="">
+      <div class="lb-bar">
+        <button class="btn btn-ghost btn-sm" type="button" data-lb="prev">Previous</button>
+        <span class="lb-caption"></span>
+        <button class="btn btn-ghost btn-sm" type="button" data-lb="next">Next</button>
+        <button class="btn btn-primary btn-sm" type="button" data-lb="close">Close</button>
+      </div>
+    </dialog>
+  </section>
+
+  <!-- Keyboard -->
+  <section class="section shell" id="shortcuts" aria-labelledby="keys-title">
+    <div class="keys-wrap">
+      <div>
+        <div class="section-head" style="margin-bottom:1.5rem">
+          <p class="eyebrow">Keyboard shortcuts</p>
+          <h2 id="keys-title" data-reveal>Hands on the keys.</h2>
+          <p class="lede" data-reveal style="--d:1">Click the player once to give it focus, then use these. Press <kbd>?</kbd> in the player to see them any time.</p>
+        </div>
+        <table class="shortcut-table" data-reveal style="--d:2">
+          <thead><tr><th scope="col">Key</th><th scope="col">Does</th></tr></thead>
+          <tbody>
+            <tr><td><kbd>Space</kbd> or <kbd>k</kbd></td><td>Play or pause</td></tr>
+            <tr><td><kbd>m</kbd></td><td>Mute or unmute</td></tr>
+            <tr><td><kbd>↑</kbd> <kbd>↓</kbd></td><td>Volume up or down</td></tr>
+            <tr><td><kbd>l</kbd></td><td>Jump to live</td></tr>
+            <tr><td><kbd>f</kbd></td><td>Fullscreen</td></tr>
+            <tr><td><kbd>t</kbd></td><td>Theater mode</td></tr>
+            <tr><td><kbd>s</kbd></td><td>Settings menu</td></tr>
+            <tr><td><kbd>?</kbd></td><td>Show the shortcuts</td></tr>
+            <tr><td><kbd>Esc</kbd></td><td>Close the menu</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div data-reveal="right">
+        <div class="keyboard" tabindex="0" role="group" aria-label="Try the shortcuts. Focus here and press a key, or click a key.">
+          <div class="key wide2" data-keys="Space" data-label="Space" data-does="Play or pause">Space<small>play / pause</small></div>
+          <div class="key" data-keys="k" data-label="k" data-does="Play or pause">k<small>play</small></div>
+          <div class="key" data-keys="m" data-label="m" data-does="Mute or unmute">m<small>mute</small></div>
+          <div class="key" data-keys="l" data-label="l" data-does="Jump to live">l<small>live</small></div>
+          <div class="key" data-keys="ArrowUp" data-label="↑" data-does="Volume up">↑<small>vol up</small></div>
+          <div class="key" data-keys="ArrowDown" data-label="↓" data-does="Volume down">↓<small>vol down</small></div>
+          <div class="key" data-keys="f" data-label="f" data-does="Fullscreen">f<small>fullscreen</small></div>
+          <div class="key" data-keys="t" data-label="t" data-does="Theater mode">t<small>theater</small></div>
+          <div class="key" data-keys="s" data-label="s" data-does="Settings menu">s<small>settings</small></div>
+          <div class="key" data-keys="?" data-label="?" data-does="Show the shortcuts">?<small>help</small></div>
+          <div class="key wide2" data-keys="Escape" data-label="Esc" data-does="Close the menu">Esc<small>close menu</small></div>
+        </div>
+        <div class="key-readout" aria-live="polite"><span>Click a key, or focus the keyboard and press one.</span></div>
+        <p class="key-hint">This is a demo of the player’s keys. It doesn’t control anything on this page.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Privacy -->
+  <section class="section shell" id="privacy" aria-labelledby="privacy-title">
+    <div class="section-head center">
+      <p class="eyebrow">Privacy</p>
+      <h2 id="privacy-title" data-reveal>You choose what it uses.</h2>
+      <p class="lede" data-reveal style="--d:1">No analytics, nothing sold. The Settings page opens when you install it, and both optional choices start off.</p>
+    </div>
+    <div class="privacy-grid">
+      <article class="card" data-reveal data-tilt>
+        <span class="state on">Always</span>
+        <h3>Direct playback</h3>
+        <p>On supported live channels, the extension uses the channel name and playback information to request that live video from Twitch. Volume, quality and your settings stay in browser storage.</p>
+      </article>
+      <article class="card" data-reveal style="--d:1" data-tilt>
+        <div class="switch-row"><span class="state off">Off until you turn it on</span><span class="switch demo" aria-hidden="true"></span></div>
+        <h3>Use my Twitch sign-in for playback</h3>
+        <p>Helps keep eligible Turbo or subscriber benefits. Sign-in data goes only to Twitch, over HTTPS, and never through the playlist proxy.</p>
+      </article>
+      <article class="card" data-reveal style="--d:2" data-tilt>
+        <div class="switch-row"><span class="state off">Off until you turn it on</span><span class="switch demo" aria-hidden="true"></span></div>
+        <h3>Use third-party playlist proxies</h3>
+        <p>May reduce ad interruptions. A proxy operator can see your IP address and which Twitch playlist server you connect to.</p>
+      </article>
+    </div>
+    <div class="card setup-note" data-reveal>
+      <h3>Set up your privacy choices</h3>
+      <p>Open the extension popup and select <strong>Settings</strong>. Both options start off. Choose either and click <strong>Save</strong>, or leave both off to use direct playback.</p>
+      <ul>
+        <li><strong>Use my Twitch sign-in for playback</strong> helps preserve eligible Turbo or subscriber benefits. Sign-in data goes directly to Twitch over HTTPS.</li>
+        <li><strong>Use third-party playlist proxies</strong> may reduce ad interruptions. A proxy operator can see your IP address and which Twitch playlist server you connect to. Video and sign-in requests don’t use the extension’s proxy.</li>
+      </ul>
+      <p><a class="btn btn-ghost btn-sm" href="privacy/">Read the privacy policy</a></p>
+    </div>
+  </section>
+
+  <!-- Download -->
+  <section class="section shell" id="download" aria-labelledby="download-title">
+    <div class="section-head center">
+      <p class="eyebrow">Download</p>
+      <h2 id="download-title" data-reveal>Get version 1.2.0.</h2>
+      <p class="lede" data-reveal style="--d:1">Pick the zip for your browser, then follow the install steps below.</p>
+    </div>
+    <div class="downloads">
+      <article class="card dl" data-dl="chrome" data-reveal data-tilt>
+        <span class="suggested">For your browser</span>
+        <div class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3.5"/><path d="M12 8.5h8.2M9 13.8 4.9 6.7M15 13.8l-4.1 7.1"/></svg></div>
+        <h3>Chrome, Edge, Brave and Opera</h3>
+        <div class="meta"><span>Manifest V3</span><span>Chrome 111 or newer</span><span>twitch-ad-free-player-chrome-1.2.0.zip</span></div>
+        <a class="btn btn-primary magnetic" href="https://github.com/Shweb-Dev/extension-support/releases/download/v1.2.0/twitch-ad-free-player-chrome-1.2.0.zip">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0 5-5m-5 5-5-5M4 19h16"/></svg>Download for Chrome
+        </a>
+      </article>
+      <article class="card dl" data-dl="firefox" data-reveal style="--d:1" data-tilt>
+        <span class="suggested">For your browser</span>
+        <div class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M7 6c1 2 3 2 4 1.5 2.5-1 5 .5 5.5 3.5.5 3-2 5.5-5 5.5-2.5 0-4-1.5-4.5-3"/></svg></div>
+        <h3>Firefox</h3>
+        <div class="meta"><span>Manifest V2</span><span>Firefox 140 or newer</span><span>twitch-ad-free-player-firefox-1.2.0.zip</span></div>
+        <a class="btn btn-primary magnetic" href="https://github.com/Shweb-Dev/extension-support/releases/download/v1.2.0/twitch-ad-free-player-firefox-1.2.0.zip">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0 5-5m-5 5-5-5M4 19h16"/></svg>Download for Firefox
+        </a>
+      </article>
+    </div>
+    <div class="dl-more" data-reveal>
+      <a href="https://github.com/Shweb-Dev/extension-support/releases/tag/v1.2.0">Release notes for 1.2.0</a>
+      <a href="https://github.com/Shweb-Dev/extension-support/releases">All releases</a>
+      <a href="#changelog">Changelog</a>
+    </div>
+  </section>
+
+  <!-- Install -->
+  <section class="section shell" id="install" aria-labelledby="install-title">
+    <div class="section-head">
+      <p class="eyebrow">Install</p>
+      <h2 id="install-title" data-reveal>Up and running in a minute.</h2>
+      <p class="lede" data-reveal style="--d:1">You load the extension into your browser yourself, from the zip you downloaded.</p>
+    </div>
+    <div class="install" data-reveal>
+      <div class="tabs" role="tablist" aria-label="Browser">
+        <button class="tab" role="tab" type="button" id="tab-chrome" aria-selected="true" aria-controls="panel-chrome">Chrome, Edge, Brave, Opera</button>
+        <button class="tab" role="tab" type="button" id="tab-firefox" aria-selected="false" aria-controls="panel-firefox">Firefox</button>
+      </div>
+      <div class="panel" id="panel-chrome" role="tabpanel" aria-labelledby="tab-chrome">
+        <h3>Chrome and other Chromium browsers</h3>
+        <ol class="ol-steps">
+          <li>Unzip <code>twitch-ad-free-player-chrome-1.2.0.zip</code> into a folder you’ll keep.</li>
+          <li>Open <code>chrome://extensions</code><button class="copy-btn" type="button" data-copy="chrome://extensions">Copy</button> in a new tab.</li>
+          <li>Turn on <strong>Developer mode</strong> at the top right.</li>
+          <li>Click <strong>Load unpacked</strong> and pick the folder that has <code>manifest.json</code> in it.</li>
+          <li>Open a live Twitch channel. Settings opens on its own the first time, so you can make your privacy choices.</li>
+        </ol>
+        <div class="callout purple"><p><strong>Keep the folder.</strong> Chrome loads the extension from it each time. A banner about developer-mode extensions at startup is normal for extensions you load yourself.</p></div>
+        <div class="callout"><p><strong>Using TTV LOL PRO, a VPN or another proxy extension?</strong> Chrome lets only one extension control proxy settings. Turn the other one off, or turn off playlist proxies in this extension’s settings. The popup tells you if something else has control.</p></div>
+      </div>
+      <div class="panel" id="panel-firefox" role="tabpanel" aria-labelledby="tab-firefox" hidden>
+        <h3>Firefox 140 or newer</h3>
+        <ol class="ol-steps">
+          <li>Open <code>about:debugging#/runtime/this-firefox</code><button class="copy-btn" type="button" data-copy="about:debugging#/runtime/this-firefox">Copy</button> in a new tab.</li>
+          <li>Click <strong>Load Temporary Add-on…</strong> and pick <code>twitch-ad-free-player-firefox-1.2.0.zip</code>.</li>
+          <li>Open a live Twitch channel.</li>
+        </ol>
+        <div class="callout"><p><strong>Firefox keeps unsigned extensions only until it restarts.</strong> To keep it, use Firefox Developer Edition, Nightly or ESR with <code>xpinstall.signatures.required</code> set to <code>false</code> in <code>about:config</code>, rename the zip to <code>.xpi</code> and install it from the gear menu in <code>about:addons</code>. In regular Firefox, Mozilla has to sign the extension first.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Changelog -->
+  <section class="section narrow" id="changelog" aria-labelledby="changelog-title">
+    <div class="section-head">
+      <p class="eyebrow">Changelog</p>
+      <h2 id="changelog-title" data-reveal>What’s new.</h2>
+    </div>
+    <ol class="timeline">
+      <li class="release" data-reveal>
+        <div class="card" data-tilt>
+          <header><h3>1.2.0</h3><span class="latest">Latest</span><time datetime="2026-12-14">December 14, 2026</time></header>
+          <ul>
+            <li>Settings opens when you install the extension, with two separate privacy choices: Twitch sign-in and third-party playlist proxies. Both start off.</li>
+            <li>On Windows, the build packages both zips with the built-in PowerShell.</li>
+          </ul>
+        </div>
+      </li>
+      <li class="release" data-reveal>
+        <div class="card" data-tilt>
+          <header><h3>1.1.2</h3><time datetime="2026-12-14">December 14, 2026</time></header>
+          <ul>
+            <li>Bigger player controls with 44 × 44 px hit targets.</li>
+            <li>A redrawn, centered play button.</li>
+          </ul>
+        </div>
+      </li>
+      <li class="release" data-reveal>
+        <div class="card" data-tilt>
+          <header><h3>1.1.1</h3><time datetime="2026-12-14">December 14, 2026</time></header>
+          <ul>
+            <li>Theater mode follows Twitch’s own layout when you enter or leave it.</li>
+            <li>Switching back to Twitch’s player restores its own playback.</li>
+            <li>An optional Support development link in the popup, when the build has one.</li>
+          </ul>
+        </div>
+      </li>
+      <li class="release" data-reveal>
+        <div class="card" data-tilt>
+          <header><h3>1.1.0</h3><time datetime="2026-12-14">December 14, 2026</time></header>
+          <ul>
+            <li>A Twitch-style player, popup and settings page, rebuilt with shadcn/ui.</li>
+            <li>Status cards for loading, ads and stopped playback, and a layout for small players.</li>
+          </ul>
+        </div>
+      </li>
+      <li class="release" data-reveal>
+        <div class="card" data-tilt>
+          <header><h3>1.0.0</h3><time datetime="2026-12-14">December 14, 2026</time></header>
+          <ul>
+            <li>First version: its own HLS player with ad-free playlist proxies, backup streams and ad cutting.</li>
+          </ul>
+        </div>
+      </li>
+    </ol>
+  </section>
+
+  <!-- FAQ -->
+  <section class="section narrow" id="faq" aria-labelledby="faq-title">
+    <div class="section-head">
+      <p class="eyebrow">Support and FAQ</p>
+      <h2 id="faq-title" data-reveal>Questions, answered.</h2>
+    </div>
+    <label class="faq-search" data-reveal>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <span class="sr-only">Search the questions</span>
+      <input id="faq-filter" type="search" placeholder="Search the questions" autocomplete="off">
+    </label>
+    <div class="faq">
+      <details id="faq-ads" data-reveal><summary>Why am I still seeing ads or pauses?</summary><div class="answer"><p>Twitch can serve ads on all available streams. The player tries a backup stream, and playback may pause if none is available. If you’ve enabled proxies, try switching them off to compare. Use <strong>Switch back to Twitch’s player</strong> if playback still fails.</p></div></details>
+      <details id="faq-proxy" data-reveal><summary>Why isn’t the proxy active?</summary><div class="answer"><p>It’s off by default. If you enabled it and saved, check the status in Settings. On Chrome, another proxy extension can control the browser’s proxy settings. Try the player with its proxy off if you need to keep that extension active.</p></div></details>
+      <details id="faq-keys" data-reveal><summary>Where are keyboard shortcuts?</summary><div class="answer"><p>Focus the player and press <kbd>?</kbd> for the list. Press <kbd>T</kbd> for theater mode when Twitch’s theater control is available, or <kbd>F</kbd> for fullscreen.</p></div></details>
+      <details id="faq-pay" data-reveal><summary>Do I have to pay?</summary><div class="answer"><p>No. <strong>Support development</strong> is optional. If available in your build, it opens Stripe for a one-time tip without unlocking or restricting any features.</p></div></details>
+      <details id="faq-page" data-reveal><summary>Does it change chat or the rest of Twitch?</summary><div class="answer"><p>No. It only puts its own video player on live channels. Chat, the page and everything else stay Twitch’s own.</p></div></details>
+      <details id="faq-private" data-reveal><summary>Does it work in private windows?</summary><div class="answer"><p>No. The player is not available in private-browsing windows.</p></div></details>
+      <details id="faq-broken" data-reveal><summary>What if Twitch changes something and the player stops working?</summary><div class="answer"><p>Use the back-arrow button at the right end of the control bar, or <strong>Use Twitch’s player here</strong> in the popup, to put Twitch’s own player back on that channel. Then let us know with a support issue below.</p></div></details>
+      <p class="faq-empty" hidden>No questions match. Try other words, or open a support issue below.</p>
+    </div>
+  </section>
+
+  <!-- Report -->
+  <section class="section narrow tight" id="report" aria-labelledby="report-title">
+    <div class="card report" data-reveal>
+      <div>
+        <h2 id="report-title" style="font-size:1.6rem">Report a problem</h2>
+        <p>Include your browser and version, extension version, which optional settings were on, and the steps to reproduce it. GitHub issues are public. Don’t include account names you want to keep private, actual sign-in data, payment details, or unredacted logs.</p>
+      </div>
+      <div class="side">
+        <a class="btn btn-primary" href="https://github.com/Shweb-Dev/extension-support/issues/new?template=twitch-support.md">Open a support issue</a>
+        <a class="btn btn-ghost btn-sm" href="privacy/">Privacy policy</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="section shell" aria-labelledby="cta-title">
+    <div class="cta" data-reveal="zoom">
+      <h2 id="cta-title">Watch the stream, not the break.</h2>
+      <p class="lede">Version 1.2.0 for Chrome and Firefox. Free, clear about what it does, and easy to switch off.</p>
+      <div class="actions">
+        <a class="btn btn-primary magnetic" href="#download">Download 1.2.0</a>
+        <a class="btn btn-ghost" href="#install">Install steps</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="shell">
+    <div class="cols">
+      <a class="brand" href="../"><img src="../assets/img/icon128.png" alt="" width="30" height="30">Shweb Dev</a>
+      <nav aria-label="Footer">
+        <a href="#download">Download</a>
+        <a href="#install">Install</a>
+        <a href="#changelog">Changelog</a>
+        <a href="#faq">FAQ</a>
+        <a href="privacy/">Privacy policy</a>
+        <a href="https://github.com/Shweb-Dev/extension-support/issues/new?template=twitch-support.md">Report a problem</a>
+      </nav>
+    </div>
+    <p class="legal">Shweb Dev · Independent browser extensions. Twitch Ad-Free Player is not affiliated with or endorsed by Twitch. Twitch is a trademark of Twitch Interactive, Inc. This site uses no analytics and loads nothing from other sites.</p>
+  </div>
+</footer>
+
+<button class="to-top" type="button" aria-label="Back to top">
+  <svg class="ring" viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="15.9" pathLength="100"/></svg>
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5m0 0-6 6m6-6 6 6"/></svg>
+</button>
+</body>
+</html>
